@@ -383,7 +383,7 @@ app.post('/api/Produto/Lucro/Codigo', async (req,res)=>{
     }
 });
 
-app.get('api/Fornecedores/Todos', async (req,res) =>{
+app.get('/api/Fornecedor/Todos', async (req,res) =>{
     try {
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
@@ -414,7 +414,7 @@ app.get('api/Fornecedores/Todos', async (req,res) =>{
     }
 });
 
-app.post('/api/Fornecedores/CNPJ', async (req,res)=>{
+app.post('/api/Fornecedor/CNPJ', async (req,res)=>{
     try {
         const {cnpj}=req.body;
         
@@ -446,15 +446,15 @@ app.post('/api/Fornecedores/CNPJ', async (req,res)=>{
     }
 });
 
-app.post('/api/Fornecedores/Nome', async (req,res)=>{
+app.post('/api/Fornecedor/Nome', async (req,res)=>{
     try {
         const {nome}= req.body;
 
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
-        console.log(`Fornecedores foram listados pelo CNPJ - ${dataHora}`); 
+        console.log(`Fornecedores foram listados pelo nome - ${dataHora}`); 
 
-        const query='select * from fornecedores nome ilike $1';
+        const query='select * from fornecedores where nome ilike $1';
         const result= await pool.query(query,[`%${nome}%`]);
 
         if (result.rows.length===0) {

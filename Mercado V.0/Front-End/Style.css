@@ -104,7 +104,8 @@ button:hover{
 /* SAÍDAS */
 
 #saidaCliente,
-#saidaProduto{
+#saidaProduto,
+#saidaFornecedor{
 
     width:90%;
     max-width:1100px;

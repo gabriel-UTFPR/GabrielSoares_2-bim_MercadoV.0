@@ -23,7 +23,7 @@ async function BuscarClientes(){
         const resposta = await fetch(`http://${enderecoServidor}:${porta}/api/Cliente/Todos`,{
             method : 'GET',
             headers : {
-                'Content-Type': 'application/json',
+                'Content-Type': 'application/json'
             } 
         });
 
@@ -87,7 +87,7 @@ async function BuscarCPF() {
         const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Cliente/CPF`,{
             method: 'POST',
             headers:{
-                'Content-Type': 'application/json',
+                'Content-Type': 'application/json'
             },
             body: JSON.stringify(bilheteJSON)
         });
@@ -149,7 +149,7 @@ async function BuscarNomeCliente() {
         const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Cliente/Nome`,{
             method:'POST',
             headers:{
-                'content-type':'application/json',
+                'Content-Type': 'application/json'
             },
             body:JSON.stringify(bilheteJSON)
         });
@@ -195,7 +195,7 @@ async function BuscarProdutos() {
         const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Todos`,{
             method:'GET',
             headers:{
-                'content-type':'application/json',
+                'Content-Type': 'application/json'
             },
         });
 
@@ -257,7 +257,7 @@ async function BuscarCod() {
         const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Codigo`, {
             method:'POST',
             headers:{
-                'content-type':'application/json'
+                'Content-Type': 'application/json'
             },
             body:JSON.stringify(bilheteJSON)
         });
@@ -313,7 +313,7 @@ async function BuscarDescricao() {
         const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Descricao`,{
             method:'POST',
             headers:{
-                'content-type':'application/json'
+                'Content-Type': 'application/json'
             },
             body:JSON.stringify(bilheteJSON)
         });
@@ -380,7 +380,7 @@ async function BuscarTipo() {
         const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Tipo`,{
             method:'POST',
             headers:{
-                'content-type':'application/json'
+                'Content-Type': 'application/json'
             },
             body: JSON.stringify(bilheteJSON)
         });
@@ -434,7 +434,7 @@ async function BuscarEstoque() {
             const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Estoque`,{
                 method:'GET',
                 headers:{
-                    'content-type':'application/json'
+                    'Content-Type': 'application/json'
                 }
             });
             
@@ -498,7 +498,7 @@ async function BuscarEstoque() {
                 const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Estoque/Codigo`, {
                     method:'POST',
                     headers:{
-                        'content-type':'application/json'
+                        'Content-Type': 'application/json'
                     },
                     body: JSON.stringify(bilheteJSON)
                 });
@@ -565,7 +565,7 @@ async function BuscarLucro() {
             const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Lucro`, {
                 method:'GET',
                 headers:{
-                    'content-type':'application/json'
+                    'Content-Type': 'application/json'
                 }
             });
            
@@ -617,7 +617,7 @@ async function BuscarLucro() {
             const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Produto/Lucro/Codigo`,{
                 method:'POST',
                 headers:{
-                    'content-type':'application/json'
+                    'Content-Type': 'application/json'
                 },
                 body:JSON.stringify(bilheteJSON)
             });
@@ -665,7 +665,7 @@ async function BuscarLucro() {
 async function BuscarFornecedores() {
     try {
       
-        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedores/Todos`,{
+        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedor/Todos`,{
         method: 'GET',
         headers:{
             'Content-Type': 'application/json'
@@ -706,7 +706,7 @@ async function BuscarFornecedores() {
 
 async function BuscarCNPJ() {
     const input= document.getElementById('inputFornecedor');
-    const cnpj=input.value;
+    const cnpj=input.value.trim();
 
     if(!cnpj){
         document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite um CNPJ</span>';
@@ -714,18 +714,18 @@ async function BuscarCNPJ() {
         return;
 
     }else if(!/^\d{14}$/.test(cnpj)){
-        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite um CPF válido. Obs: 14 dígitos</span>'; 
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite um CNPJ válido. Obs: 14 dígitos</span>'; 
         input.focus();
         input.value="";
         return;
     }
-    
+
     const bilheteJSON={
         cnpj:cnpj
     }
 
     try {
-        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedores/CNPJ`,{
+        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedor/CNPJ`,{
             method: 'POST',
             headers:{
                 'Content-Type': 'application/json'
@@ -736,7 +736,7 @@ async function BuscarCNPJ() {
         const dados= await resposta.json();
 
         if (dados.sucesso) {
-            const tabela='<table>'
+            let tabela='<table>'
                 tabela+='<tr><th>CNPJ</th><th>Nome</th><th>Tipo</th></tr>';
                 tabela+=`<tr>
                 <td>${dados.fornecedor.cnpj}</td>
@@ -767,7 +767,7 @@ async function BuscarCNPJ() {
 
 async function BuscarNomeFornecedor() {
     const input= document.getElementById('inputFornecedor');
-    const nome= input.value;
+    const nome= input.value.trim();
 
     if(!nome){
         document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite um nome </span>';
@@ -785,7 +785,7 @@ async function BuscarNomeFornecedor() {
     }
 
     try {
-        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedores/Nome`,{
+        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedor/Nome`,{
             method:'POST',
             headers:{
                 'Content-Type': 'application/json'
