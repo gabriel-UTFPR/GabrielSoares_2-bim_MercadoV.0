@@ -240,7 +240,7 @@ app.post('/api/Produto/Tipo', async (req,res)=>{
         if(result.rows.length===0){
             return res.status(404).json({
                 sucesso:false,
-                mensagem:'Nenhum produto encontrado com esse tipo'
+                mensagem:'Nenhum produto encontrado'
             });
         }
 
@@ -381,7 +381,103 @@ app.post('/api/Produto/Lucro/Codigo', async (req,res)=>{
             mensagem: 'Erro interno do servidor' 
         });
     }
-})
+});
+
+app.get('api/Fornecedores/Todos', async (req,res) =>{
+    try {
+        const agora = new Date();
+        const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
+        console.log(`Todos os fornecedores foram listados - ${dataHora}`); 
+
+        const query='select * from fornecedores';
+        const result= await pool.query(query);
+
+        if (result.rows.length===0) {
+            return res.status(404).json({
+                sucesso:false,
+                mensagem:'Nenhum Fornecedor Cadastrado'
+            });
+        }
+
+        res.json({
+            sucesso:true,
+            fornecedores:result.rows,
+            quantidade:result.rows.length
+        }); 
+
+    } catch (error) {
+        console.error('Erro ao listar todos os fornecedores:', error);
+        res.status(500).json({ 
+            sucesso: false, 
+            mensagem: 'Erro interno do servidor' 
+        });
+    }
+});
+
+app.post('/api/Fornecedores/CNPJ', async (req,res)=>{
+    try {
+        const {cnpj}=req.body;
+        
+        const agora = new Date();
+        const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
+        console.log(`Fornecedores foram listados pelo CNPJ - ${dataHora}`); 
+
+        const query='select * from fornecedores where cnpj=$1';
+        const result= await pool.query(query,[cnpj]);
+
+        if (result.rows.length===0) {
+            return res.status(404).json({
+                sucesso:false,
+                mensagem:'Nenhum Fornecedor Encontrado com esse CNPJ'
+            });
+        }
+
+        res.json({
+            sucesso:true,
+            fornecedor:result.rows[0]
+        });
+
+    } catch (error) {
+       console.error('Erro ao listar fornecedor por CNPJ :', error);
+        res.status(500).json({ 
+            sucesso: false, 
+            mensagem: 'Erro interno do servidor' 
+        }); 
+    }
+});
+
+app.post('/api/Fornecedores/Nome', async (req,res)=>{
+    try {
+        const {nome}= req.body;
+
+        const agora = new Date();
+        const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
+        console.log(`Fornecedores foram listados pelo CNPJ - ${dataHora}`); 
+
+        const query='select * from fornecedores nome ilike $1';
+        const result= await pool.query(query,[`%${nome}%`]);
+
+        if (result.rows.length===0) {
+            return res.status(404).json({
+                sucesso:false,
+                mensagem:'Nenhum forneceor encontrado'
+            });
+        }
+
+        res.json({
+            sucesso:true,
+            fornecedores:result.rows,
+            quantidade: result.rows.length
+        })
+        
+    } catch (error) {
+        console.error('Erro ao listar Fornecedores por Nome:', error);
+        res.status(500).json({ 
+            sucesso: false, 
+            mensagem: 'Erro interno do servidor' 
+        });
+    }   
+});
 
 const obterIP = () => {
     const interfaces = os.networkInterfaces();

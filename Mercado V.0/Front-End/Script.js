@@ -659,3 +659,169 @@ async function BuscarLucro() {
         }
     }
 }
+
+//Fornecedores
+
+async function BuscarFornecedores() {
+    try {
+      
+        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedores/Todos`,{
+        method: 'GET',
+        headers:{
+            'Content-Type': 'application/json'
+        },
+      });
+
+      const dados= await resposta.json();
+
+      if (dados.sucesso) {
+        let tabela= '<table>';
+                    tabela+='<tr><th>CNPJ</th><th>Nome</th><th>Tipo</th></tr>';
+                    
+                    dados.fornecedores.forEach(fornecedor=>{
+
+                        tabela+=`<tr>
+                        <td>${fornecedor.cnpj}</td>
+                        <td>${fornecedor.nome}</td>
+                        <td>${fornecedor.tipo}</td>
+                        </tr>`
+                    });
+
+                    tabela+='</table>';
+                    tabela += `<p><strong>Total encontrado: ${dados.quantidade}</strong></p>`;
+
+                    document.getElementById('saidaFornecedor').innerHTML = `
+                        <div class="sucesso">
+                            ${tabela}
+                        </div>`;
+      } else {
+        document.getElementById('saidaFornecedor').innerHTML=`<span class="erro">${dados.mensagem}</span>`;
+      }
+
+    } catch (error) {
+        console.error('Erro:', error);
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Erro na comunicação com o servidor...</span>';
+    }
+}
+
+async function BuscarCNPJ() {
+    const input= document.getElementById('inputFornecedor');
+    const cnpj=input.value;
+
+    if(!cnpj){
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite um CNPJ</span>';
+        input.focus();
+        return;
+
+    }else if(!/^\d{14}$/.test(cnpj)){
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite um CPF válido. Obs: 14 dígitos</span>'; 
+        input.focus();
+        input.value="";
+        return;
+    }
+    
+    const bilheteJSON={
+        cnpj:cnpj
+    }
+
+    try {
+        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedores/CNPJ`,{
+            method: 'POST',
+            headers:{
+                'Content-Type': 'application/json'
+            },
+            body:JSON.stringify(bilheteJSON)
+        });
+
+        const dados= await resposta.json();
+
+        if (dados.sucesso) {
+            const tabela='<table>'
+                tabela+='<tr><th>CNPJ</th><th>Nome</th><th>Tipo</th></tr>';
+                tabela+=`<tr>
+                <td>${dados.fornecedor.cnpj}</td>
+                <td>${dados.fornecedor.nome}</td>
+                <td>${dados.fornecedor.tipo}</td>
+                </tr>`
+
+                tabela+='</table>';
+                document.getElementById('saidaFornecedor').innerHTML = `
+                    <div class="sucesso">
+                        ${tabela}
+                    </div>`;
+        } else {
+            document.getElementById('saidaFornecedor').innerHTML= `<span class="erro">${dados.mensagem}</span>`;
+        }
+        
+        input.focus();
+        input.value="";
+    
+    } catch (error) {
+        console.error('Erro:', error);
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Erro na comunicação com o servidor...</span>';
+
+        input.focus();
+        input.value="";
+    }
+}
+
+async function BuscarNomeFornecedor() {
+    const input= document.getElementById('inputFornecedor');
+    const nome= input.value;
+
+    if(!nome){
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite um nome </span>';
+        input.focus();
+        return;  
+    }else if(/\d/.test(nome)){
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Por favor, digite somente letras</span>';
+        input.focus();
+        input.value="";
+        return;
+    }
+
+    const bilheteJSON={
+        nome:nome
+    }
+
+    try {
+        const resposta= await fetch(`http://${enderecoServidor}:${porta}/api/Fornecedores/Nome`,{
+            method:'POST',
+            headers:{
+                'Content-Type': 'application/json'
+
+            },
+            body:JSON.stringify(bilheteJSON)
+        });
+
+        const dados= await resposta.json();
+    if (dados.sucesso) {
+        let tabela= '<table>';
+                    tabela+='<tr><th>CNPJ</th><th>Nome</th><th>Tipo</th></tr>';
+                    
+                    dados.fornecedores.forEach(fornecedor=>{
+
+                        tabela+=`<tr>
+                        <td>${fornecedor.cnpj}</td>
+                        <td>${fornecedor.nome}</td>
+                        <td>${fornecedor.tipo}</td>
+                        </tr>`
+                    });
+
+                    tabela+='</table>';
+                    tabela += `<p><strong>Total encontrado: ${dados.quantidade}</strong></p>`;
+
+                    document.getElementById('saidaFornecedor').innerHTML = `
+                        <div class="sucesso">
+                            ${tabela}
+                        </div>`;
+      } else {
+        document.getElementById('saidaFornecedor').innerHTML=`<span class="erro">${dados.mensagem}</span>`;
+      }
+
+    } catch (error) {
+        console.error('Erro:', error);
+        document.getElementById('saidaFornecedor').innerHTML = '<span class="erro">Erro na comunicação com o servidor...</span>';
+    }
+}
+

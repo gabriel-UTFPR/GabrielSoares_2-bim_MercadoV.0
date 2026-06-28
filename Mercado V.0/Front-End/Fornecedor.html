@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <script src="Script.js"></script>
+    <title>Menu - Fornecedores</title>
+</head>
+<body>
+    <header>
+        <img src="imagens/carrinho.png" alt="Carrinho de compras">
+        <h1>Fornecedores - Mercado V.0</h1>
+        <select name="pagina" id="pagina" onchange="MudarPagina()">
+            <option value="">Mudar de página</option>
+            <option value="inicio">Início</option>
+            <option value="clientes">Clientes</option>
+            <option value="produtos">Produtos</option>
+        </select>
+    </header>
+    <main>
+        <div class="conteinerFornecedor">
+            <label for="inputFornecedor">Pesquisa:</label>
+            <input type="text" id="inputFornecedor" placeholder="Digite um CNPJ ou nome...">
+
+            <button onclick="BuscarFornecedores()">Buscar todos</button>
+            <button onclick="BuscarCNPJ()">Buscar por CNPJ</button>
+            <button onclick="BuscarNomeFornecedor()">Buscar por Nome</button>
+        </div>
+        <div id="saidaFornecedor">Esperando resposta do Servidor...</div>
+    </main>
+    <footer>
+        <h2>Gabriel Soares</h2>
+    </footer>
+</body>
+</html>
