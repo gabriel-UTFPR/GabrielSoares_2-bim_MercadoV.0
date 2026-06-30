@@ -94,7 +94,7 @@ app.post('/api/Cliente/Nome', async (req,res)=>{
         const {nome}=req.body;
         
         if (!nome) {
-            return res.status(400).json({ status: "erro", mensagem: "Nome vazio!" });
+            return res.status(400).json({ sucesso: false, mensagem: "Nome vazio!" });
         }
 
         const agora = new Date();
@@ -166,6 +166,10 @@ app.post('/api/Produto/Codigo', async (req,res)=>{
         console.log(`Produtos foram listados por Código - ${dataHora}`);
         
         const {codigo}=req.body;
+
+        if (!codigo) {
+            return res.status(400).json({ sucesso: false, mensagem: 'Código não informado' });
+        }
         
         const query='select codigo_barra,descricao,preco,tipo from produtos where codigo_barra=$1';
         const result= await pool.query(query,[codigo]);
@@ -195,6 +199,10 @@ app.post('/api/Produto/Codigo', async (req,res)=>{
 app.post('/api/Produto/Descricao', async (req,res)=>{
     try {
         const {descricao}=req.body;
+
+        if (!descricao) {
+            return res.status(400).json({ sucesso: false, mensagem: 'Descrição não informada' });
+        }
 
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
@@ -229,6 +237,10 @@ app.post('/api/Produto/Descricao', async (req,res)=>{
 app.post('/api/Produto/Tipo', async (req,res)=>{
     try {
         const {tipo}=req.body;
+
+        if (!tipo) {
+            return res.status(400).json({ sucesso: false, mensagem: 'Tipo não informado' });
+        }
         
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
@@ -291,6 +303,10 @@ app.get('/api/Produto/Estoque', async (req,res)=>{
 app.post('/api/Produto/Estoque/Codigo', async (req,res)=>{
     try {
         const {codigo}=req.body;
+
+        if (!codigo) {
+            return res.status(400).json({ sucesso: false, mensagem: 'Código não informado' });
+        }
         
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
@@ -355,6 +371,10 @@ app.get('/api/Produto/Lucro', async (req,res)=>{
 app.post('/api/Produto/Lucro/Codigo', async (req,res)=>{
     try {
         const {codigo}= req.body;
+
+        if (!codigo) {
+            return res.status(400).json({ sucesso: false, mensagem: 'Código não informado' });
+        }
         
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
@@ -417,6 +437,10 @@ app.get('/api/Fornecedor/Todos', async (req,res) =>{
 app.post('/api/Fornecedor/CNPJ', async (req,res)=>{
     try {
         const {cnpj}=req.body;
+
+        if (!cnpj) {
+            return res.status(400).json({ sucesso: false, mensagem: 'CNPJ não informado' });
+        }
         
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
@@ -450,6 +474,10 @@ app.post('/api/Fornecedor/Nome', async (req,res)=>{
     try {
         const {nome}= req.body;
 
+        if (!nome) {
+            return res.status(400).json({ sucesso: false, mensagem: 'Nome não informado' });
+        }
+
         const agora = new Date();
         const dataHora = `${agora.toLocaleDateString('pt-BR')} ${agora.toLocaleTimeString('pt-BR')}`;
         console.log(`Fornecedores foram listados pelo nome - ${dataHora}`); 
@@ -460,7 +488,7 @@ app.post('/api/Fornecedor/Nome', async (req,res)=>{
         if (result.rows.length===0) {
             return res.status(404).json({
                 sucesso:false,
-                mensagem:'Nenhum forneceor encontrado'
+                mensagem:'Nenhum fornecedor encontrado'
             });
         }
 

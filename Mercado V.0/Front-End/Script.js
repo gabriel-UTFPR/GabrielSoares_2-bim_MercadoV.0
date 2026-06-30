@@ -557,7 +557,7 @@ async function BuscarEstoque() {
 
 async function BuscarLucro() {
     const input = document.getElementById("inputProduto");
-    const codigo= input.value;
+    const codigo= input.value.trim();
 
     if (!codigo) {
         try {

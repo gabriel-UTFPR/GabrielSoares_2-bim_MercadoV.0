@@ -20,7 +20,7 @@ CREATE TABLE produtos (
     estoque_minimo INTEGER NOT NULL,
     estoque_maximo INTEGER NOT NULL,
     custo NUMERIC(10,2) NOT NULL,
-    cnpj_fornecedor VARCHAR(14) NOT NULL,
+    cnpj_fornecedor CHAR(14) NOT NULL,
 
     FOREIGN KEY (cnpj_fornecedor)
 	REFERENCES fornecedores(cnpj),
